@@ -14,11 +14,11 @@
     },
     {
       "source": "/pocketlabs",
-      "destination": "/case-study2.html"
+      "destination": "/#"
     },
     {
       "source": "/realestate",
-      "destination": "/case-study3.html"
+      "destination": "/#"
     }
   ]
 }
