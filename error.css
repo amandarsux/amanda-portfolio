@@ -1,84 +1,118 @@
 
 /* =========================================================
-   UNDER CONSTRUCTION / PROJECT ERROR PAGE
+VARIABLES
 ========================================================= */
 
-/* PAGE BASE */
+:root {
+  --bg: #f8f8f5;
+  --text: #202328;
+  --muted: #73777d;
+  --line: #d9dcde;
+
+  --accent: #8aaec4;
+  --accent-dark: #668fa9;
+  --placeholder: #e7edef;
+
+  --sans: "Inter", sans-serif;
+  --mono: "DM Mono", monospace;
+  --serif: "DM Serif Display", Georgia, serif;
+}
+
+
+/* =========================================================
+RESET
+========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+
+/* =========================================================
+CUSTOM CURSOR
+========================================================= */
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 14px;
+  height: 14px;
+
+  border-radius: 50%;
+  background: var(--accent);
+
+  pointer-events: none;
+  z-index: 9999;
+
+  transform: translate(-50%, -50%);
+  mix-blend-mode: multiply;
+
+  transition:
+    width 0.2s ease,
+    height 0.2s ease,
+    opacity 0.2s ease;
+}
+
+body,
+a {
+  cursor: none;
+}
+
+
+/* =========================================================
+PAGE LAYOUT
+========================================================= */
 
 body.under-construction {
   width: 100%;
   min-height: 100vh;
   height: 100vh;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
 
-/* NAVIGATION */
-
-.under-construction .nav {
-  position: relative;
-  flex-shrink: 0;
-  grid-template-columns: 1fr auto 1fr;
-  border-bottom: 1px solid var(--line);
-}
-
-.construction-nav-label {
   display: flex;
   align-items: center;
-  gap: 9px;
+  justify-content: center;
 
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.06em;
-  color: var(--muted);
+  overflow: hidden;
 }
-
-.status-dot,
-.status-indicator {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-dark);
-  display: inline-block;
-  flex-shrink: 0;
-  animation: statusPulse 2s infinite;
-}
-
-@keyframes statusPulse {
-  50% {
-    opacity: 0.35;
-  }
-}
-
-.nav-back {
-  justify-self: end;
-
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.04em;
-
-  transition: color 0.25s ease;
-}
-
-.nav-back span {
-  margin-left: 8px;
-  color: var(--accent-dark);
-}
-
-.nav-back:hover {
-  color: var(--accent-dark);
-}
-
-
-/* MAIN LAYOUT */
 
 .construction-main {
   width: 100%;
   max-width: 1250px;
 
-  margin: auto;
-  padding: 20px 7.5vw;
+  margin: 0 auto;
+  padding: 30px 7.5vw;
 
   display: flex;
   flex-direction: column;
@@ -86,7 +120,9 @@ body.under-construction {
 }
 
 
-/* INTRO */
+/* =========================================================
+INTRO
+========================================================= */
 
 .construction-intro {
   text-align: center;
@@ -94,37 +130,50 @@ body.under-construction {
 }
 
 .construction-intro .eyebrow {
-  margin-bottom: 12px;
+  margin: 0 0 12px;
+
+  font-family: var(--mono);
   font-size: 9px;
+  letter-spacing: 0.06em;
+
+  color: var(--accent-dark);
+}
+
+.spark {
+  margin-right: 8px;
 }
 
 .construction-intro h1 {
   margin: 0;
 
+  font-family: var(--sans);
   font-size: clamp(32px, 3.3vw, 46px);
   line-height: 1;
+
   font-weight: 500;
   letter-spacing: -0.055em;
 }
 
 .construction-intro h1 em {
   font-family: var(--serif);
-  color: var(--accent);
   font-weight: 400;
+  color: var(--accent);
 }
 
 .construction-description {
   max-width: 440px;
   margin: 12px auto 0;
 
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.7;
+
   color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
 }
 
 
 /* =========================================================
-   WORKSPACE
+WORKSPACE
 ========================================================= */
 
 .workspace {
@@ -192,7 +241,6 @@ body.under-construction {
 .workspace-content {
   display: grid;
   grid-template-columns: 42px minmax(0, 1fr) 155px;
-
   height: 270px;
 }
 
@@ -259,8 +307,7 @@ body.under-construction {
   width: min(100%, 390px);
   height: 220px;
 
-  background: #f8f8f5;
-
+  background: var(--bg);
   border: 1px solid #e3e4df;
 
   box-shadow: 0 5px 18px rgba(30, 40, 45, 0.06);
@@ -299,8 +346,10 @@ body.under-construction {
   max-width: 280px;
   margin-top: 9px;
 
+  font-family: var(--sans);
   font-size: 23px;
   line-height: 0.98;
+
   letter-spacing: -0.05em;
   font-weight: 500;
 }
@@ -314,7 +363,6 @@ body.under-construction {
 .artboard-line {
   height: 1px;
   margin: 11px 0;
-
   background: var(--line);
 }
 
@@ -405,7 +453,6 @@ body.under-construction {
   inset: 22px 20px;
 
   border: 1px solid var(--accent-dark);
-
   pointer-events: none;
 }
 
@@ -450,13 +497,12 @@ body.under-construction {
 
 
 /* =========================================================
-   RIGHT PANEL
+RIGHT PANEL
 ========================================================= */
 
 .workspace-panel {
   border-left: 1px solid var(--line);
   background: #fdfdfc;
-
   overflow: hidden;
 }
 
@@ -507,6 +553,7 @@ body.under-construction {
 
   padding: 6px 5px;
 
+  font-family: var(--sans);
   font-size: 8px;
   color: var(--muted);
 }
@@ -562,127 +609,55 @@ body.under-construction {
 
 
 /* =========================================================
-   BOTTOM ACTIONS
+CENTERED BUTTON
 ========================================================= */
 
 .construction-bottom {
-  max-width: 920px;
   width: 100%;
-
-  margin: 19px auto 0;
+  margin: 30px auto 0;
 
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-}
-
-.construction-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  font-family: var(--mono);
-  font-size: 8px;
-  color: var(--muted);
-}
-
-.construction-actions {
-  display: flex;
-  align-items: center;
-  gap: 22px;
+  justify-content: center;
 }
 
 .construction-button {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 9px;
+  gap: 12px;
 
-  padding: 11px 15px;
+  padding: 0 0 8px;
+
+  border: none;
+  border-bottom: 1px solid var(--accent);
+
+  background: transparent;
+  color: var(--text);
 
   font-family: var(--mono);
-  font-size: 8px;
-  letter-spacing: 0.03em;
+  font-size: 10px;
+  letter-spacing: 0.04em;
 
   transition:
-    background 0.25s ease,
-    color 0.25s ease,
-    border-color 0.25s ease,
-    gap 0.25s ease;
+    gap 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
 }
 
-.construction-button.primary {
-  background: var(--text);
-  color: white;
-  border: 1px solid var(--text);
-}
-
-.construction-button.primary:hover {
-  background: var(--accent-dark);
-  border-color: var(--accent-dark);
-}
-
-.construction-button.secondary {
-  padding-left: 0;
-  padding-right: 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.construction-button.secondary:hover {
+.construction-button:hover {
+  gap: 22px;
   color: var(--accent-dark);
   border-color: var(--accent-dark);
-  gap: 14px;
 }
 
-
-/* =========================================================
-   FOOTER
-========================================================= */
-
-.construction-footer {
-  width: 85%;
-  max-width: 1100px;
-
-  margin: 0 auto;
-  padding: 14px 0 17px;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  border-top: 1px solid var(--line);
-
-  font-family: var(--mono);
-  font-size: 8px;
-  color: var(--muted);
-
-  flex-shrink: 0;
-}
-
-.construction-footer i {
+.construction-button span {
   color: var(--accent-dark);
-  margin-left: 4px;
+  font-size: 14px;
 }
 
 
 /* =========================================================
-   REMOVE HOMEPAGE REVEAL ANIMATIONS
-========================================================= */
-
-.under-construction .construction-main,
-.under-construction .construction-intro,
-.under-construction .workspace,
-.under-construction .construction-bottom,
-.under-construction .construction-footer {
-  opacity: 1;
-  transform: none;
-  transition: none;
-}
-
-
-/* =========================================================
-   SHORT DESKTOP SCREENS
+SHORT DESKTOP SCREENS
 ========================================================= */
 
 @media (max-height: 720px) and (min-width: 701px) {
@@ -723,7 +698,7 @@ body.under-construction {
 
 
 /* =========================================================
-   TABLET
+TABLET
 ========================================================= */
 
 @media (max-width: 900px) {
@@ -737,45 +712,22 @@ body.under-construction {
     grid-template-columns: 36px minmax(0, 1fr) 125px;
   }
 
-  .workspace-panel {
-    font-size: 7px;
-  }
-
-  .construction-bottom {
-    align-items: flex-start;
-  }
-
-  .construction-actions {
-    gap: 12px;
-  }
-
 }
 
 
 /* =========================================================
-   MOBILE
+MOBILE
 ========================================================= */
 
 @media (max-width: 560px) {
 
+  .custom-cursor {
+    display: none !important;
+  }
+
   body.under-construction {
     height: 100svh;
     min-height: 0;
-  }
-
-  .under-construction .nav {
-    height: 64px;
-    padding: 10px 20px;
-    grid-template-columns: auto 1fr;
-  }
-
-  .construction-nav-label {
-    justify-self: end;
-    font-size: 7px;
-  }
-
-  .nav-back {
-    display: none;
   }
 
   .construction-main {
@@ -844,34 +796,18 @@ body.under-construction {
   }
 
   .construction-bottom {
-    margin-top: 17px;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-  }
-
-  .construction-actions {
-    width: 100%;
-    justify-content: center;
-    gap: 15px;
+    margin-top: 25px;
   }
 
   .construction-button {
-    font-size: 7px;
-    padding: 10px 11px;
-  }
-
-  .construction-footer {
-    width: 90%;
-    font-size: 7px;
-    padding: 12px 0;
+    font-size: 9px;
   }
 
 }
 
 
 /* =========================================================
-   SMALL MOBILE
+SMALL MOBILE
 ========================================================= */
 
 @media (max-width: 380px) {
@@ -901,31 +837,25 @@ body.under-construction {
     font-size: 18px;
   }
 
-  .construction-actions {
-    gap: 8px;
-  }
-
-  .construction-button {
-    font-size: 6px;
-    padding: 9px 8px;
-  }
-
-  .construction-footer {
-    font-size: 6px;
-  }
-
 }
 
 
 /* =========================================================
-   REDUCED MOTION
+REDUCED MOTION
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
-  .status-dot,
-  .status-indicator {
-    animation: none;
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 
 }
