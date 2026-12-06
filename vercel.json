@@ -13,11 +13,11 @@
       "destination": "/case-study1.html"
     },
     {
-      "source": "/pocketlabs",
+      "source": "/",
       "destination": "/#"
     },
     {
-      "source": "/realestate",
+      "source": "/",
       "destination": "/#"
     }
   ]
