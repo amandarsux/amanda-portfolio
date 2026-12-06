@@ -1,0 +1,1185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>In the Making — Amanda Rivera</title>
+
+  <link rel="icon" type="image/png" href="elements/sparkle icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* PAGE */
+
+    .making-page {
+      padding: 125px 7.5vw 50px;
+      min-height: 100vh;
+    }
+
+    .making-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 30px;
+      margin-bottom: 45px;
+    }
+
+    .making-intro h1 {
+      font-size: clamp(42px, 5.5vw, 72px);
+      line-height: .98;
+      letter-spacing: -.05em;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .making-intro h1 em {
+      font-family: var(--serif);
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .making-description {
+      max-width: 390px;
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-top: 22px;
+    }
+
+    .making-status {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--accent-dark);
+      border: 1px solid var(--line);
+      padding: 11px 14px;
+      white-space: nowrap;
+    }
+
+    /* WORKSPACE */
+
+    .workspace {
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 20px 60px rgba(50,70,80,.06);
+    }
+
+    .workspace-top {
+      height: 48px;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--line);
+      background: #f5f6f3;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .window-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #cbd0d0;
+    }
+
+    .workspace-name {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--muted);
+      letter-spacing: .08em;
+    }
+
+    .workspace-content {
+      display: grid;
+      grid-template-columns: 185px minmax(0,1fr);
+      min-height: 590px;
+    }
+
+    /* SIDEBAR */
+
+    .workspace-sidebar {
+      padding: 25px 15px;
+      border-right: 1px solid var(--line);
+      background: #fafaf8;
+    }
+
+    .sidebar-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .1em;
+      color: var(--muted);
+      margin: 0 0 18px 9px;
+    }
+
+    .project-tab {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+
+      padding: 13px 10px;
+      margin-bottom: 5px;
+
+      border: none;
+      background: transparent;
+
+      font-size: 11px;
+      text-align: left;
+      color: var(--muted);
+
+      transition: .25s ease;
+    }
+
+    .project-tab span {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: #a2a8a9;
+    }
+
+    .project-tab:hover,
+    .project-tab.active {
+      background: #eaf0f3;
+      color: var(--accent-dark);
+    }
+
+    .sidebar-note {
+      margin: 45px 9px 0;
+      padding-top: 17px;
+      border-top: 1px solid var(--line);
+
+      font-family: var(--mono);
+      font-size: 9px;
+      line-height: 1.9;
+      color: var(--muted);
+    }
+
+    /* CANVAS */
+
+    .workspace-canvas {
+      padding: 35px;
+      min-width: 0;
+    }
+
+    .canvas-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 28px;
+    }
+
+    .canvas-eyebrow {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .1em;
+      color: var(--accent-dark);
+      margin: 0 0 10px;
+    }
+
+    .canvas-header h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 38px;
+      margin: 0;
+    }
+
+    .canvas-subtitle {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-top: 8px;
+    }
+
+    .concept-tag {
+      height: fit-content;
+      font-family: var(--mono);
+      font-size: 8px;
+      padding: 8px 10px;
+      background: #f1f3f2;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* DASHBOARD */
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.4fr .8fr;
+      gap: 15px;
+    }
+
+    .dashboard-card {
+      border: 1px solid var(--line);
+      padding: 18px;
+      min-width: 0;
+    }
+
+    .card-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 10px;
+    }
+
+    .card-heading h3 {
+      font-size: 11px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .card-heading span {
+      font-family: var(--mono);
+      font-size: 8px;
+      color: var(--muted);
+    }
+
+    /* LAB RESULT */
+
+    .result-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .result-name {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .result-date {
+      margin-top: 5px;
+      font-family: var(--mono);
+      font-size: 8px;
+      color: var(--muted);
+    }
+
+    .result-number {
+      font-family: var(--serif);
+      font-size: 32px;
+    }
+
+    .result-number small {
+      font-family: var(--sans);
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    .range-bar {
+      position: relative;
+      height: 6px;
+      margin: 22px 0 9px;
+      border-radius: 10px;
+      background: #e9ebea;
+    }
+
+    .range-bar::before {
+      content: "";
+      position: absolute;
+      left: 25%;
+      width: 50%;
+      height: 100%;
+      background: #c7d9e3;
+      border-radius: 10px;
+    }
+
+    .range-bar::after {
+      content: "";
+      position: absolute;
+      left: 58%;
+      top: 50%;
+      transform: translate(-50%,-50%);
+
+      width: 11px;
+      height: 11px;
+
+      background: var(--accent-dark);
+      border: 2px solid white;
+      border-radius: 50%;
+    }
+
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 8px;
+      color: var(--muted);
+    }
+
+    /* CHART */
+
+    .chart-container {
+      margin-top: 28px;
+    }
+
+    .chart {
+      width: 100%;
+      height: 130px;
+      display: block;
+      margin-top: 12px;
+    }
+
+    .chart-grid {
+      stroke: #e9edef;
+      stroke-width: 1;
+    }
+
+    .chart-line {
+      fill: none;
+      stroke: var(--accent-dark);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+    }
+
+    .chart-dot {
+      fill: var(--accent-dark);
+      stroke: white;
+      stroke-width: 2;
+    }
+
+    .chart-months {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 8px;
+      color: var(--muted);
+    }
+
+    /* AI EXPLANATION */
+
+    .ai-card {
+      background: #f1f5f7;
+      border-color: #e2e9ec;
+    }
+
+    .ai-icon {
+      width: 27px;
+      height: 27px;
+      display: grid;
+      place-items: center;
+      background: #dce9ef;
+      color: var(--accent-dark);
+      border-radius: 50%;
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+
+    .ai-card h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 22px;
+      margin: 8px 0 12px;
+    }
+
+    .ai-card p {
+      color: #737d82;
+      font-size: 10px;
+      line-height: 1.8;
+    }
+
+    .ai-button {
+      margin-top: 14px;
+      padding: 10px 12px;
+
+      background: transparent;
+      border: 1px solid #b7cbd5;
+
+      font-family: var(--mono);
+      font-size: 8px;
+      color: var(--accent-dark);
+
+      transition: .25s;
+    }
+
+    .ai-button:hover {
+      background: #e0ebf0;
+    }
+
+    .ai-answer {
+      display: none;
+      padding-top: 12px;
+      margin-top: 13px;
+      border-top: 1px solid #d5e1e6;
+
+      color: #68757b;
+      font-size: 10px;
+      line-height: 1.8;
+    }
+
+    .ai-answer.visible {
+      display: block;
+    }
+
+    /* LOWER CARDS */
+
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .list-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-top: 1px solid #eceeef;
+      font-size: 10px;
+      gap: 10px;
+    }
+
+    .list-row span:last-child {
+      font-family: var(--mono);
+      font-size: 8px;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      height: 4px;
+      background: #e9edef;
+      margin-top: 18px;
+    }
+
+    .progress-bar span {
+      display: block;
+      height: 100%;
+      width: 38%;
+      background: var(--accent);
+    }
+
+    .progress-caption {
+      font-family: var(--mono);
+      font-size: 8px;
+      color: var(--muted);
+      margin-top: 9px;
+    }
+
+    /* PROJECT THREE */
+
+    .realestate-preview {
+      display: none;
+    }
+
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 12px;
+    }
+
+    .property-card {
+      border: 1px solid var(--line);
+      padding: 12px;
+    }
+
+    .property-image {
+      height: 95px;
+      background: linear-gradient(145deg,#dce8ee,#edf2f3 55%,#c5d9e2);
+      margin-bottom: 13px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .property-image::before {
+      content: "";
+      position: absolute;
+      width: 65%;
+      height: 65%;
+      left: 17%;
+      bottom: 0;
+      background: #f8f8f5;
+      clip-path: polygon(0 30%,50% 0,100% 30%,100% 100%,0 100%);
+    }
+
+    .property-card h3 {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 400;
+      margin: 0 0 5px;
+    }
+
+    .property-card p {
+      font-family: var(--mono);
+      font-size: 8px;
+      color: var(--muted);
+    }
+
+    .property-card strong {
+      display: block;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    /* BOTTOM NAVIGATION */
+
+    .making-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 35px 0 65px;
+    }
+
+    .making-footer p {
+      max-width: 440px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .making-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .making-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+
+      padding: 13px 17px;
+
+      border: 1px solid var(--text);
+
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .05em;
+
+      transition: .3s;
+    }
+
+    .making-link:hover {
+      background: var(--accent-dark);
+      color: white;
+      border-color: var(--accent-dark);
+    }
+
+    .making-link.primary {
+      background: var(--text);
+      color: white;
+    }
+
+    .making-link.primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:850px) {
+      .workspace-content {
+        grid-template-columns: 1fr;
+      }
+
+      .workspace-sidebar {
+        display: flex;
+        gap: 5px;
+        padding: 12px;
+        overflow-x: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .sidebar-label,
+      .sidebar-note {
+        display: none;
+      }
+
+      .project-tab {
+        width: auto;
+        white-space: nowrap;
+        margin: 0;
+      }
+    }
+
+    @media(max-width:650px) {
+      .making-page {
+        padding: 105px 6vw 30px;
+      }
+
+      .making-intro {
+        display: block;
+      }
+
+      .making-status {
+        display: inline-block;
+        margin-top: 20px;
+      }
+
+      .workspace-canvas {
+        padding: 20px;
+      }
+
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lower-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .making-footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .property-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .property-card {
+        display: grid;
+        grid-template-columns: 90px 1fr;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .property-image {
+        grid-row: span 3;
+        height: 75px;
+        margin: 0;
+      }
+
+      .property-card strong {
+        margin-top: 0;
+      }
+
+      .workspace-name {
+        font-size: 8px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="custom-cursor"></div>
+
+  <main class="making-page">
+
+    <!-- INTRO -->
+
+    <section class="making-intro">
+
+      <div>
+
+        <p class="eyebrow">
+          HELLO, BACK HERE AGAIN <span class="spark">✦</span>
+        </p>
+
+        <h1>
+          Good things take<br>
+          <em>a little building.</em>
+        </h1>
+
+        <p class="making-description">
+          Not every idea is a finished case study just yet.
+          Here's a little peek at what I'm exploring,
+          designing, and putting together behind the scenes.
+        </p>
+
+      </div>
+
+      <div class="making-status">
+        ● CURRENTLY IN THE MAKING
+      </div>
+
+    </section>
+
+
+    <!-- WORKSPACE -->
+
+    <section class="workspace">
+
+      <div class="workspace-top">
+
+        <div class="window-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <span class="workspace-name">
+          AMANDA'S DESIGN WORKSPACE
+        </span>
+
+        <span class="workspace-name">
+          CONCEPT PREVIEW · 2026
+        </span>
+
+      </div>
+
+
+      <div class="workspace-content">
+
+        <!-- SIDEBAR -->
+
+        <aside class="workspace-sidebar">
+
+          <p class="sidebar-label">
+            IN PROGRESS
+          </p>
+
+          <button class="project-tab active" data-project="pocket">
+            <span>02</span> PocketLabs
+          </button>
+
+          <button class="project-tab" data-project="estate">
+            <span>03</span> Real Estate
+          </button>
+
+          <div class="sidebar-note">
+            IDEAS → WIREFRAMES<br>
+            → TESTING → DETAILS
+          </div>
+
+        </aside>
+
+
+        <!-- CANVAS -->
+
+        <div class="workspace-canvas">
+
+
+          <!-- PROJECT 02 -->
+
+          <div id="pocket-preview">
+
+            <div class="canvas-header">
+
+              <div>
+
+                <p class="canvas-eyebrow">
+                  PROJECT 02 / HEALTH & WELLNESS
+                </p>
+
+                <h2>PocketLabs</h2>
+
+                <p class="canvas-subtitle">
+                  A clearer way to keep track of lab results
+                  and understand what they mean.
+                </p>
+
+              </div>
+
+              <span class="concept-tag">
+                EARLY CONCEPT
+              </span>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+              <!-- LAB RESULTS -->
+
+              <div class="dashboard-card">
+
+                <div class="card-heading">
+                  <h3>Latest lab result</h3>
+                  <span>DEMO DATA</span>
+                </div>
+
+                <div class="result-info">
+
+                  <div>
+                    <div class="result-name">Vitamin D</div>
+                    <div class="result-date">
+                      Last tested · Oct 12, 2026
+                    </div>
+                  </div>
+
+                  <div class="result-number">
+                    32 <small>ng/mL</small>
+                  </div>
+
+                </div>
+
+                <div class="range-bar"></div>
+
+                <div class="range-labels">
+                  <span>LOW</span>
+                  <span>REFERENCE RANGE</span>
+                  <span>HIGH</span>
+                </div>
+
+
+                <!-- CHART -->
+
+                <div class="chart-container">
+
+                  <div class="card-heading">
+                    <h3>Your results over time</h3>
+                    <span>6 MONTHS</span>
+                  </div>
+
+                  <svg class="chart" viewBox="0 0 440 130">
+
+                    <path class="chart-grid" d="M8 20H432 M8 60H432 M8 100H432"/>
+
+                    <path class="chart-line"
+                      d="M12 105 C55 99 67 88 98 90 S150 74 180 79 S235 56 264 62 S320 42 350 47 S399 24 428 29"/>
+
+                    <circle class="chart-dot" cx="12" cy="105" r="4"/>
+                    <circle class="chart-dot" cx="98" cy="90" r="4"/>
+                    <circle class="chart-dot" cx="180" cy="79" r="4"/>
+                    <circle class="chart-dot" cx="264" cy="62" r="4"/>
+                    <circle class="chart-dot" cx="350" cy="47" r="4"/>
+                    <circle class="chart-dot" cx="428" cy="29" r="4"/>
+
+                  </svg>
+
+                  <div class="chart-months">
+                    <span>MAY</span>
+                    <span>JUN</span>
+                    <span>JUL</span>
+                    <span>AUG</span>
+                    <span>SEP</span>
+                    <span>OCT</span>
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- EXPLANATION -->
+
+              <div class="dashboard-card ai-card">
+
+                <div class="ai-icon">✳</div>
+
+                <p class="canvas-eyebrow">
+                  A LITTLE CLARITY
+                </p>
+
+                <h3>
+                  What does this result mean?
+                </h3>
+
+                <p>
+                  Your vitamin D result is displayed alongside
+                  a reference range, making it easier to
+                  understand where it falls.
+                </p>
+
+                <p>
+                  Tracking results over time can help you
+                  notice changes to discuss with your
+                  healthcare provider.
+                </p>
+
+                <button class="ai-button" id="explain-button">
+                  EXPLORE AN EXPLANATION ↗
+                </button>
+
+                <div class="ai-answer" id="ai-answer">
+
+                  Vitamin D is a nutrient that helps your
+                  body absorb calcium.
+
+                  Reference ranges can vary by laboratory.
+                  This is a sample interface demonstration,
+                  not a diagnosis or medical recommendation.
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- LOWER CARDS -->
+
+            <div class="lower-grid">
+
+              <div class="dashboard-card">
+
+                <div class="card-heading">
+                  <h3>Recent results</h3>
+                  <span>VIEW ALL ↗</span>
+                </div>
+
+                <div class="list-row">
+                  <span>Vitamin D</span>
+                  <span>32 ng/mL</span>
+                </div>
+
+                <div class="list-row">
+                  <span>Cholesterol</span>
+                  <span>184 mg/dL</span>
+                </div>
+
+                <div class="list-row">
+                  <span>Glucose</span>
+                  <span>91 mg/dL</span>
+                </div>
+
+              </div>
+
+
+              <div class="dashboard-card">
+
+                <div class="card-heading">
+                  <h3>Design progress</h3>
+                  <span>IN DEVELOPMENT</span>
+                </div>
+
+                <p style="font-size:10px;line-height:1.8;color:var(--muted)">
+                  Exploring how results, trends, and
+                  plain-language explanations can live
+                  together in one calm experience.
+                </p>
+
+                <div class="progress-bar">
+                  <span></span>
+                </div>
+
+                <p class="progress-caption">
+                  STRUCTURE & EARLY UI EXPLORATION
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- PROJECT 03 -->
+
+          <div class="realestate-preview" id="estate-preview">
+
+            <div class="canvas-header">
+
+              <div>
+
+                <p class="canvas-eyebrow">
+                  PROJECT 03 / DATA & DASHBOARD
+                </p>
+
+                <h2>Property Notes</h2>
+
+                <p class="canvas-subtitle">
+                  An organized way to explore property listings
+                  and compare important details.
+                </p>
+
+              </div>
+
+              <span class="concept-tag">
+                EARLY CONCEPT
+              </span>
+
+            </div>
+
+
+            <div class="dashboard-card">
+
+              <div class="card-heading">
+                <h3>Saved properties</h3>
+                <span>SAMPLE LISTINGS</span>
+              </div>
+
+              <div class="property-grid">
+
+                <article class="property-card">
+                  <div class="property-image"></div>
+                  <h3>Casa del Mar</h3>
+                  <p>OCEAN PARK · SAN JUAN</p>
+                  <strong>$285,000</strong>
+                </article>
+
+                <article class="property-card">
+                  <div class="property-image"></div>
+                  <h3>Garden House</h3>
+                  <p>GUAYNABO · PR</p>
+                  <strong>$319,000</strong>
+                </article>
+
+                <article class="property-card">
+                  <div class="property-image"></div>
+                  <h3>Hilltop Studio</h3>
+                  <p>CUPEY · SAN JUAN</p>
+                  <strong>$198,000</strong>
+                </article>
+
+              </div>
+
+            </div>
+
+
+            <div class="lower-grid">
+
+              <div class="dashboard-card">
+
+                <div class="card-heading">
+                  <h3>Quick comparison</h3>
+                  <span>EXPLORING</span>
+                </div>
+
+                <div class="list-row">
+                  <span>Asking price</span>
+                  <span>BY LISTING</span>
+                </div>
+
+                <div class="list-row">
+                  <span>Bedrooms & bathrooms</span>
+                  <span>BY LISTING</span>
+                </div>
+
+                <div class="list-row">
+                  <span>Location & notes</span>
+                  <span>BY LISTING</span>
+                </div>
+
+              </div>
+
+
+              <div class="dashboard-card">
+
+                <div class="card-heading">
+                  <h3>Design direction</h3>
+                  <span>IN DEVELOPMENT</span>
+                </div>
+
+                <p style="font-size:10px;line-height:1.8;color:var(--muted)">
+                  Testing a simple way to scan listings,
+                  compare important details, and organize
+                  research without bouncing between tabs.
+                </p>
+
+                <div class="progress-bar">
+                  <span style="width:22%"></span>
+                </div>
+
+                <p class="progress-caption">
+                  IDEA EXPLORATION
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- BOTTOM NAVIGATION -->
+
+    <section class="making-footer">
+
+      <p>
+        These are concept previews using sample information.
+        The finished case studies will share the thinking,
+        decisions, and details behind each project.
+      </p>
+
+      <div class="making-actions">
+
+        <a href="/" class="making-link">
+          ← GO BACK
+        </a>
+
+        <a href="/#work" class="making-link primary">
+          EXPLORE OTHER PROJECTS ↗
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <script>
+
+    // PROJECT SWITCHER
+
+    const tabs = document.querySelectorAll(".project-tab");
+
+    const pocket = document.getElementById("pocket-preview");
+    const estate = document.getElementById("estate-preview");
+
+    tabs.forEach(tab => {
+
+      tab.addEventListener("click", () => {
+
+        tabs.forEach(item => item.classList.remove("active"));
+
+        tab.classList.add("active");
+
+        const showEstate = tab.dataset.project === "estate";
+
+        pocket.style.display = showEstate ? "none" : "block";
+        estate.style.display = showEstate ? "block" : "none";
+
+      });
+
+    });
+
+
+    // EXPAND EXPLANATION
+
+    const explainButton = document.getElementById("explain-button");
+    const answer = document.getElementById("ai-answer");
+
+    explainButton.addEventListener("click", () => {
+
+      const isOpen = answer.classList.toggle("visible");
+
+      explainButton.textContent = isOpen
+        ? "CLOSE EXPLANATION ↑"
+        : "EXPLORE AN EXPLANATION ↗";
+
+    });
+
+
+    // CUSTOM CURSOR
+
+    const cursor = document.querySelector(".custom-cursor");
+
+    if (cursor && window.matchMedia("(pointer: fine)").matches) {
+
+      document.addEventListener("mousemove", e => {
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+      });
+
+      document.querySelectorAll("a, button").forEach(el => {
+
+        el.addEventListener("mouseenter", () => {
+          cursor.style.width = "24px";
+          cursor.style.height = "24px";
+        });
+
+        el.addEventListener("mouseleave", () => {
+          cursor.style.width = "14px";
+          cursor.style.height = "14px";
+        });
+
+      });
+
+    }
+
+  </script>
+
+</body>
+</html>

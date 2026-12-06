@@ -14,11 +14,11 @@
     },
     {
       "source": "/",
-      "destination": "/#"
+      "destination": "/inprogress.html"
     },
     {
       "source": "/",
-      "destination": "/#"
+      "destination": "/inprogress.html"
     }
   ]
 }
